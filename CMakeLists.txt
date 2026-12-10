@@ -13,4 +13,8 @@ include_directories(include)
 add_executable(llann src/main.cpp)
 
 # Create the test executable
-add_executable(llann_test src/test.cpp)
+add_executable(llann_test 
+    test/main.cpp
+    test/primitives/test_vector.cpp
+    test/primitives/test_matrix.cpp
+)
