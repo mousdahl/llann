@@ -1,15 +1,16 @@
 cmake_minimum_required(VERSION 3.20)
-project(llann)
+project(llann LANGUAGES C CXX)
 
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Set Visual Studio 2022 as the generator
-set(CMAKE_GENERATOR "Visual Studio 17 2022")
+# Add the include directory
+include_directories(include)
 
 # Create the executable
 add_executable(llann src/main.cpp)
 
-# Optional: Set the startup project
-set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT llann)
+# Create the test executable
+add_executable(llann_test src/test.cpp)
