@@ -17,4 +17,5 @@ add_executable(llann_test
     test/main.cpp
     test/primitives/test_vector.cpp
     test/primitives/test_matrix.cpp
+    test/primitives/test_math.cpp
 )

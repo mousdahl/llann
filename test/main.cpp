@@ -3,6 +3,7 @@
 namespace llann::test {
     void test_vector();
     void test_matrix();
+    void test_math();
 }
 
 int main()
@@ -11,6 +12,7 @@ int main()
 
     llann::test::test_vector();
     llann::test::test_matrix();
+    llann::test::test_math();
 
     return 0;
 }
