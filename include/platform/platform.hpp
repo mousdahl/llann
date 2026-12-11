@@ -12,12 +12,12 @@
 #define PLATFORM_MAC
 #endif
 
-#if defined (PLATFORM_WINDOWS)
-    #include "platform_windows.hpp"
-#elif defined (PLATFORM_LINUX)
-    #include "platform_linux.hpp"
-#elif defined (PLATFORM_MAC)
-    #include "platform_mac.hpp"        
-#else   
-    #error "Unsupported platform"
+#if defined(PLATFORM_WINDOWS)
+#include "platform_windows.hpp"
+#elif defined(PLATFORM_LINUX)
+#include "platform_linux.hpp"
+#elif defined(PLATFORM_MAC)
+#include "platform_mac.hpp"
+#else
+#error "Unsupported platform"
 #endif

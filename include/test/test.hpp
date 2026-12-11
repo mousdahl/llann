@@ -1,43 +1,32 @@
 // Test header for llann library
-#include <iostream>
+
+#include <exception>
+#include <string>
 
 namespace llann::test {
-    
-    class test_exception : public std::exception {
-        std::string message;
 
-    public:
-        test_exception(const std::string& msg = "Test failed") : message(msg) {}
-        const char* what() const noexcept override {
-            return message.c_str();
-        }
-    };
+class test_exception : public std::exception {
+  std::string message;
 
-    inline void assert(bool condition, const char* message)
-    {
-        if (!condition) {
-            throw test_exception(message);
-        }
+public:
+  test_exception(const std::string &msg = "Test failed") : message(msg) {}
+  const char *what() const noexcept override;
+};
 
-        std::cout << "        ✅ : " << message << std::endl;
-    }
+class test_fixture {
+  int _total_tests = 0;
+  int _passed_tests = 0;
 
-    inline void register_test_suite(const char* suite_name)
-    {
-        std::cout << "\033[1m" << suite_name << "\033[0m" << std::endl;
-    }
+public:
+  void register_test_suite(const char *suite_name);
+  void register_test(const char *test_name, void (*test_function)());
 
-    inline void register_test(const char* test_name, void (*test_function)())
-    {
-        std::cout << "   " << test_name << std::endl;
-        try {
-            test_function();
-        } catch (const test_exception& e) {
-            std::cerr << "        ❌ : " << e.what() << std::endl;
-        } catch (const std::exception& e) {
-            std::cerr << "        ❌ : Exception occurred: " << e.what() << std::endl;
-        } catch (...) {
-            std::cerr << "        ❌ : Unknown exception occurred" << std::endl;
-        }
-    }
-}
+  int total_tests() const { return _total_tests; }
+  int passed_tests() const { return _passed_tests; }
+
+  int report() const;
+};
+
+void assert(bool condition, const char *message);
+
+} // namespace llann::test
