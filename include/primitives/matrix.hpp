@@ -1,5 +1,6 @@
 // Matrix class header file
 
+#include <utility>
 #include <initializer_list>
 
 namespace llann {
